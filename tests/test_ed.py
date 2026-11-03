@@ -1,10 +1,19 @@
 import pytest
 from nqs.ed import ground_energy
+import numpy as np
 
 
-def test_zero_field_gives_minus_jn():
-    assert ground_energy(3, 1.0, 0.0) == pytest.approx(-3.0)
+def exact_energy(n, j, h):
+    E0 = 0
+    for m in range(n):                      # was: for j in range(n)
+        k = (2*m + 1)*np.pi/n               # was: 2*j + 1
+        E0 -= np.sqrt(j**2 + h**2 - 2*j*h*np.cos(k))   # was: +=
+    return E0
 
-def test_zero_site_gives_minus_jn():
-    assert ground_energy(3, 0.0, 1.5) == pytest.approx(-4.5)
+@pytest.mark.parametrize("n",[4,6,8])
+@pytest.mark.parametrize("h",[0.5,1.0,2.0])
 
+
+def test_generic_jn(n,h):
+    j = 1.0
+    assert ground_energy(n,j,h) == pytest.approx(exact_energy(n,j,h))
