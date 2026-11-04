@@ -1,3 +1,4 @@
+absl-py==2.5.1
 contourpy==1.4.0
 cycler==0.12.1
 dill==0.4.1
@@ -8,8 +9,10 @@ jaxlib==0.12.0.1
 kiwisolver==1.5.1
 matplotlib==3.11.2
 ml_dtypes==0.6.0
+networkx==3.7
 numpy==2.5.4
 opt_einsum==3.4.0
+optax==0.2.8
 packaging==26.3
 pandas==3.1.0
 pillow==13.0.0
@@ -18,7 +21,7 @@ psutil==7.2.2
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
-python-dateutil==4.0.0
+python-dateutil==4.0.0ut yet
 qiskit==2.6.1
 qiskit-aer==0.18.2
 rustworkx==0.18.1
