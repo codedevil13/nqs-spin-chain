@@ -21,7 +21,7 @@ psutil==7.2.2
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
-python-dateutil==4.0.0ut yet
+python-dateutil==4.0.0
 qiskit==2.6.1
 qiskit-aer==0.18.2
 rustworkx==0.18.1
