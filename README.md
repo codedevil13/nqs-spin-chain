@@ -1,7 +1,2 @@
 # nqs-spin-chain
-
-Small practice project: exact diagonalisation of the transverse-field Ising chain, checked against the analytic energy, as a baseline for neural quantum state experiments.
-
-Status: work in progress.
-
-AI-use note: parts of this repo are written with AI assistance and reviewed by me.
+A practice project built to study Neural Quantum states and how suitable they are for different applications. As a preliminary setup we have added the ability for TSP QUBO Hamiltonian and TFIM for small sized problems. As it stands the open issue now stands to scaling and physics of this representation 
