@@ -2,7 +2,8 @@ import pytest
 
 jax = pytest.importorskip("jax")
 
-from nqs import ed, ed_jax
+from nqs import ed
+from nqs import jed as ed_jax
 
 
 @pytest.mark.parametrize("n", [4, 6])
