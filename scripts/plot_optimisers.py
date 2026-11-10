@@ -29,5 +29,5 @@ ax1.set(xlabel="step", ylabel="|E - E0| / |E0|", title=f"exact gradient, N={n}, 
 ax2.set(xlabel="step", title="Monte Carlo, 2048 samples/step")
 ax1.legend()
 fig.tight_layout()
-fig.savefig("results/optimisers_n6.png", dpi=120)
-print("saved results/optimisers_n6.png")
+fig.savefig("docs/figures/optimisers_n6.png", dpi=120)
+print("saved docs/figures/optimisers_n6.png")

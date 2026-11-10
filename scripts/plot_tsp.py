@@ -37,6 +37,6 @@ else:
               title=f"neural annealer, best sample\nlength {qubo.tour_length(D, found):.3f}",
               show_lengths=True)
 fig.tight_layout()
-out = f"results/tsp_tour_{n_cities}cities.png"
+out = f"docs/figures/tsp_tour_{n_cities}cities.png"
 fig.savefig(out, dpi=120)
 print("saved", out)

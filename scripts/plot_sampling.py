@@ -30,5 +30,5 @@ ax2.set(xlabel="step", ylabel="Monte Carlo error bar on E", yscale="log", title=
 ax1.legend()
 ax2.legend()
 fig.tight_layout()
-fig.savefig("results/sampling_n6.png", dpi=120)
-print("saved results/sampling_n6.png")
+fig.savefig("docs/figures/sampling_n6.png", dpi=120)
+print("saved docs/figures/sampling_n6.png")
