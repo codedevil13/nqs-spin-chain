@@ -24,5 +24,5 @@ ax1.set(xlabel="step", ylabel="(E - E0) / |E0|", title=f"RBM vs ED, N={n}, J=h=1
 ax2.set(xlabel="step", ylabel="Var(E_loc)", title="local-energy variance")
 ax1.legend()
 fig.tight_layout()
-fig.savefig("results/training_n6.png", dpi=120)
-print("saved results/training_n6.png")
+fig.savefig("docs/figures/training_n6.png", dpi=120)
+print("saved docs/figures/training_n6.png")
