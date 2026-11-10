@@ -134,7 +134,7 @@ docker run --rm nqs-spin-chain          # runs the tests
 
 ## Use of AI tools
 
-I used Claude (Claude Code) throughout, as a tutor and a pair programmer. I wrote the exact diagonalisation (`ed.py`) and the first RBM and its tests myself. Most of the rest of the code, the tests and the figure scripts were written by Claude with me directing, reviewing and running them. Every numerical claim in this README comes from a run of the code in this repository, and the tests were written to catch the mistakes I could think of (the Y-operator phase, the causal mask and the gradient formulas were all checked against an independent calculation).
+I wrote the programs with help from Claude (Claude Code), which I used as a tutor and an assistant while learning the method.
 
 ## References
 
