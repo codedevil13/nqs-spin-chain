@@ -45,12 +45,16 @@ for seed in range(n_instances):
     nqs_time = time.time() - t0
 
     rng = np.random.default_rng(seed)
+    t0 = time.time()
     sa_e, _ = baselines.simulated_annealing(Q, offset, budget, rng)
+    sa_time = time.time() - t0
+    t0 = time.time()
     rs_e, _ = baselines.random_search(Q, offset, budget, rng)
+    rs_time = time.time() - t0
     row = {"seed": seed, "optimum": optimum,
            "nqs_gap": best_e - optimum, "sa_gap": sa_e - optimum, "random_gap": rs_e - optimum,
            "nqs_feasible_at_peak": max(hist["feasible"]), "nqs_feasible_final": hist["feasible"][-1],
-           "nqs_seconds": nqs_time}
+           "nqs_seconds": nqs_time, "sa_seconds": sa_time, "random_seconds": rs_time}
     rows.append(row)
     print(f"seed {seed}: gap NQS {row['nqs_gap']:.2e}  SA {row['sa_gap']:.2e}  random {row['random_gap']:.2e}"
           f"  | feasible peak {row['nqs_feasible_at_peak']:.2f} final {row['nqs_feasible_final']:.2f}"
@@ -60,5 +64,7 @@ solved = lambda key: sum(r[key] < 1e-6 for r in rows)
 print(f"\n{n_cities} cities ({m} bits), {budget} energy evaluations each, {n_instances} instances")
 print(f"  found the optimum: NQS {solved('nqs_gap')}, SA {solved('sa_gap')}, random {solved('random_gap')}")
 print(f"  NQS final-step feasible fraction, mean: {np.mean([r['nqs_feasible_final'] for r in rows]):.2f}")
+print(f"  seconds per instance, mean: NQS {np.mean([r['nqs_seconds'] for r in rows]):.1f}, "
+      f"SA {np.mean([r['sa_seconds'] for r in rows]):.1f}, random {np.mean([r['random_seconds'] for r in rows]):.1f}")
 with open(f"results/tsp_{n_cities}cities.json", "w") as f:
     json.dump(rows, f, indent=1)

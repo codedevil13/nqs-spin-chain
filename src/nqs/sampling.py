@@ -18,6 +18,25 @@ def init_chains(key, n_chains, n):
     return jnp.where(jax.random.bernoulli(key, 0.5, (n_chains, n)), 1.0, -1.0)
 
 
+def init_chains_sz0(key, n_chains, n):
+    """Random starting configurations with exactly n/2 up spins (total Sz = 0), shape (n_chains, n)."""
+    base = jnp.where(jnp.arange(n) < n // 2, 1.0, -1.0)
+    return jax.vmap(lambda k: jax.random.permutation(k, base))(jax.random.split(key, n_chains))
+
+
+def _swap_step(log_psi, params, s, key):
+    """Propose swapping one random up spin with one random down spin (keeps Sz fixed), accept with
+    probability min(1, |psi(s')|^2/|psi(s)|^2). The proposal is symmetric: with n/2 up and n/2 down
+    spins, every (up, down) pair is chosen with probability 1/(n/2)^2 in both directions."""
+    k_up, k_down, k_u = jax.random.split(key, 3)
+    i = jax.random.categorical(k_up, jnp.where(s > 0, 0.0, -jnp.inf))
+    j = jax.random.categorical(k_down, jnp.where(s < 0, 0.0, -jnp.inf))
+    s_new = s.at[i].set(-1.0).at[j].set(1.0)
+    log_ratio = 2.0 * (log_psi(params, s_new) - log_psi(params, s))
+    accept = jnp.log(jax.random.uniform(k_u)) < log_ratio
+    return jnp.where(accept, s_new, s), accept
+
+
 def _flip_step(log_psi, params, s, key):
     """Propose flipping one random spin, accept with probability min(1, |psi(s')|^2/|psi(s)|^2)."""
     k_site, k_u = jax.random.split(key)
@@ -28,19 +47,23 @@ def _flip_step(log_psi, params, s, key):
     return jnp.where(accept, s_new, s), accept
 
 
-@partial(jax.jit, static_argnames=("log_psi", "n_samples", "burn_in", "thin"))
-def sample(log_psi, params, states, key, n_samples, burn_in, thin):
+@partial(jax.jit, static_argnames=("log_psi", "n_samples", "burn_in", "thin", "move"))
+def sample(log_psi, params, states, key, n_samples, burn_in, thin, move="flip"):
     """Advance every chain: `burn_in` flip attempts (discarded), then `n_samples` samples,
     one every `thin` flip attempts.
+
+    move: "flip" (flip one spin) or "swap" (swap an up and a down spin: keeps total Sz, the chains
+    must start in one Sz sector, see init_chains_sz0).
 
     Returns (samples (n_chains, n_samples, n), final states (n_chains, n), acceptance rate).
     """
     n_chains = states.shape[0]
+    step = {"flip": _flip_step, "swap": _swap_step}[move]
 
     def advance(s, key, n_steps):
         def body(carry, k):
             s, acc = carry
-            s, a = _flip_step(log_psi, params, s, k)
+            s, a = step(log_psi, params, s, k)
             return (s, acc + a.astype(jnp.int32)), None
         (s, acc), _ = jax.lax.scan(body, (s, jnp.zeros((), jnp.int32)),
                                    jax.random.split(key, n_steps))
@@ -89,7 +112,7 @@ def sampled_estimates(log_psi, params, samples, connected):
 
 def train_sampled(log_psi, params, n, connected, key, eta=0.05, n_steps=300,
                   n_chains=64, n_samples=32, burn_in=None, first_burn_in=None, thin=None,
-                  optimizer=None, sampler=None):
+                  optimizer=None, sampler=None, move="flip"):
     """Training with Monte Carlo estimates of the energy and gradient.
 
     optimizer: an Optimizer from nqs.optim (sgd, adam or sr); default plain gradient
@@ -97,6 +120,8 @@ def train_sampled(log_psi, params, n, connected, key, eta=0.05, n_steps=300,
     shape (*shape, n), for wavefunctions that sample exactly (nqs.transformer.sample); then
     no Markov chain is run and thin / burn_in are unused. Otherwise Metropolis, with defaults
     thin = n (one sweep), burn_in = 2 sweeps per step, first_burn_in = 50 sweeps.
+    move: "flip" (default) or "swap" for Metropolis; "swap" keeps total Sz = 0 (even n), the
+    right choice for Heisenberg-type Hamiltonians.
     Returns (final params, history) with energy, error, variance, acceptance per step.
     """
     thin = thin or n
@@ -108,13 +133,13 @@ def train_sampled(log_psi, params, n, connected, key, eta=0.05, n_steps=300,
     opt_state = optimizer.init(params)
 
     key, k0 = jax.random.split(key)
-    states = init_chains(k0, n_chains, n)
+    states = (init_chains_sz0 if move == "swap" else init_chains)(k0, n_chains, n)
     history = {"energy": [], "error": [], "variance": [], "acceptance": []}
     for i in range(n_steps):
         key, k = jax.random.split(key)
         if sampler is None:
             samples, states, rate = sample(log_psi, params, states, k, n_samples,
-                                           first_burn_in if i == 0 else burn_in, thin)
+                                           first_burn_in if i == 0 else burn_in, thin, move)
         else:
             samples, rate = sampler(params, k, (n_chains, n_samples)), 1.0   # nothing rejected
         flat, weights, e_loc, err = sampled_stats(log_psi, params, samples, connected)

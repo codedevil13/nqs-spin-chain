@@ -1,0 +1,22 @@
+{
+ "n": 24,
+ "j2": 0.0,
+ "units": "Pauli (4 x S.S)",
+ "boundary": "periodic ring",
+ "runs": [
+  {
+   "chi_max": 150,
+   "chi_used": 150,
+   "energy_s_units": -10.6700144081167,
+   "energy_pauli": -42.6800576324668,
+   "seconds": 6.1
+  },
+  {
+   "chi_max": 250,
+   "chi_used": 250,
+   "energy_s_units": -10.670014515060778,
+   "energy_pauli": -42.68005806024311,
+   "seconds": 9.9
+  }
+ ]
+}

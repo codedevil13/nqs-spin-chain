@@ -1,0 +1,24 @@
+{
+ "n": 10,
+ "e0": -12.784906442999324,
+ "runs": {
+  "RBM + SR": {
+   "steps": 200,
+   "rel_error": 2.1785733971119494e-05,
+   "seconds": 0.5,
+   "n_params": 120
+  },
+  "RBM + Adam": {
+   "steps": 400,
+   "rel_error": 0.0005858637906089911,
+   "seconds": 0.6,
+   "n_params": 120
+  },
+  "transformer + Adam": {
+   "steps": 400,
+   "rel_error": 0.0001140582222098192,
+   "seconds": 31.4,
+   "n_params": 2434
+  }
+ }
+}

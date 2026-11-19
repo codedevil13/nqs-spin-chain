@@ -1,0 +1,19 @@
+{
+ "n": 6,
+ "j": 1.0,
+ "h": 1.0,
+ "optimizer": "SR 0.1",
+ "steps": 400,
+ "runs": [
+  {
+   "bits": 32,
+   "rel_error_last_step": 8.779482020500866e-07,
+   "rel_error_min_over_steps": 7.545336640945542e-07
+  },
+  {
+   "bits": 64,
+   "rel_error_last_step": 1.5942385146772516e-07,
+   "rel_error_min_over_steps": 1.5942385146772516e-07
+  }
+ ]
+}

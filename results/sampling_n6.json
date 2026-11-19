@@ -1,0 +1,23 @@
+{
+ "n": 6,
+ "j": 1.0,
+ "h": 1.0,
+ "eta": 0.05,
+ "steps": 600,
+ "e0": -7.727406610312545,
+ "exact_gradient_final_rel_error": 0.0004580053967893423,
+ "sampled": {
+  "512": {
+   "error_bar_first_step": 0.09810546040534973,
+   "error_bar_last_step": 0.006169527769088745,
+   "mean_acceptance": 0.29285009652376176,
+   "abs_rel_error_last_step": 5.5337373836694953e-05
+  },
+  "4096": {
+   "error_bar_first_step": 0.031040726229548454,
+   "error_bar_last_step": 0.0027019609697163105,
+   "mean_acceptance": 0.2850250793248415,
+   "abs_rel_error_last_step": 0.0008377519300785157
+  }
+ }
+}

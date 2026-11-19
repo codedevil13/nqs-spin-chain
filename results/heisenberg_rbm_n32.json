@@ -1,0 +1,43 @@
+{
+ "n": 32,
+ "alpha": 2,
+ "steps": 400,
+ "sr_eta": 0.02,
+ "sr_eps": 0.001,
+ "units": "Pauli",
+ "j2": [
+  {
+   "j2": 0.0,
+   "e0": -56.82610970149001,
+   "e0_per_site": -1.7758159281715629,
+   "marshall_weight": null,
+   "reference": "DMRG, chi_max 300 (scripts/dmrg_reference.py)",
+   "runs": [
+    {
+     "seed": 0,
+     "energy": -56.81896209716797,
+     "energy_err": 0.0005727912648580968,
+     "rel_error": 0.0001257802858508094,
+     "acceptance": 0.11666598916053772,
+     "collapsed": false
+    },
+    {
+     "seed": 1,
+     "energy": -56.819332122802734,
+     "energy_err": 0.0006084732012823224,
+     "rel_error": 0.00011926874323933405,
+     "acceptance": 0.11672387272119522,
+     "collapsed": false
+    },
+    {
+     "seed": 2,
+     "energy": -56.820396423339844,
+     "energy_err": 0.000576761260163039,
+     "rel_error": 0.00010053966706818329,
+     "acceptance": 0.11666813492774963,
+     "collapsed": false
+    }
+   ]
+  }
+ ]
+}

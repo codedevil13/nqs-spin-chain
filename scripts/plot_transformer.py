@@ -1,4 +1,6 @@
 """RBM vs autoregressive transformer on the TFIM ring, plus the trained attention maps."""
+import json
+
 import jax
 import matplotlib.pyplot as plt
 import numpy as np
@@ -23,11 +25,14 @@ runs = {"RBM + Adam": (rbm_log_psi, rbm0, optim.adam(0.01), 400),
         "transformer + SR": (T.log_psi, tf0, optim.sr(0.05), 150)}
 
 fig = plt.figure(figsize=(11, 4))
+saved = {"n": n, "j": j, "h": h, "e0": float(e0), "runs": {}}
 ax = fig.add_subplot(1, 3, (1, 2))
 trained = None
 for name, (lp, p0, opt, steps) in runs.items():
     params, hist = train(lp, p0, n, connected, n_steps=steps, optimizer=opt)
-    ax.semilogy((np.array(hist["energy"]) - e0) / abs(e0), label=name)
+    rel = (np.array(hist["energy"]) - e0) / abs(e0)
+    ax.semilogy(rel, label=name)
+    saved["runs"][name] = {"steps": steps, "final_rel_error": float(rel[-1])}
     if name == "transformer + Adam":
         trained = params
 ax.set(xlabel="step", ylabel="(E - E0) / |E0|", title=f"exact gradient, N={n}, J=h=1")
@@ -41,4 +46,5 @@ ax2.imshow(np.asarray(att[0, 0]), cmap="viridis")
 ax2.set(xlabel="key site (attended to)", ylabel="query site", title="attention, head 0")
 fig.tight_layout()
 fig.savefig("docs/figures/transformer_n8.png", dpi=120)
-print("saved docs/figures/transformer_n8.png")
+json.dump(saved, open("results/transformer_n8.json", "w"), indent=1)
+print("saved docs/figures/transformer_n8.png and results/transformer_n8.json")

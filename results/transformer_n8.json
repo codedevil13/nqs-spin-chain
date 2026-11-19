@@ -1,0 +1,24 @@
+{
+ "n": 8,
+ "j": 1.0,
+ "h": 1.0,
+ "e0": -10.251661790966022,
+ "runs": {
+  "RBM + Adam": {
+   "steps": 400,
+   "final_rel_error": 0.00027782440288277556
+  },
+  "RBM + SR": {
+   "steps": 200,
+   "final_rel_error": 1.3815721641848726e-05
+  },
+  "transformer + Adam": {
+   "steps": 400,
+   "final_rel_error": 8.60041418824968e-05
+  },
+  "transformer + SR": {
+   "steps": 150,
+   "final_rel_error": 1.0094669052124599e-05
+  }
+ }
+}

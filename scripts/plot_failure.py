@@ -3,6 +3,7 @@ mid-run, then the distribution collapses onto an invalid assignment as T reaches
 
 usage: python scripts/plot_failure.py [SEED]      (default 0, about a minute)
 """
+import json
 import sys
 
 import jax
@@ -50,3 +51,8 @@ fig.tight_layout()
 fig.savefig("docs/figures/tsp_collapse.png", dpi=120)
 print("saved docs/figures/tsp_collapse.png; best energy ever sampled - optimum =", best_e - optimum,
       "; valid fraction at the end:", hist["valid"][-1])
+keys = ["energy", "batch_min", "valid", "entropy", "temperature"]
+with open(f"results/tsp_collapse_{n_cities}cities_seed{seed}.json", "w") as f:
+    json.dump({"n_cities": n_cities, "seed": seed, "steps": steps, "optimum": float(optimum),
+               "best_energy_ever": float(best_e), **{k: [float(v) for v in hist[k]] for k in keys}}, f)
+print("saved docs/figures/tsp_collapse.png and results/tsp_collapse_%dcities_seed%d.json" % (n_cities, seed))
