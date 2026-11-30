@@ -4,7 +4,7 @@
 
 Neural quantum states (NQS) for small spin systems, checked against exact diagonalisation, plus a test on a combinatorial optimisation problem (the travelling salesperson problem as a QUBO).
 
-This is a work in progress and a learning project. It is clean-room: public tools, public formulations, my own code. The honest summary of what it shows is in [Results](#results) and [Limitations](#limitations).
+This is a work in progress and a learning project. It is clean-room: public tools, public formulations, my own code. What it shows, and what it does not show, is in [Results](#results) and [Limitations](#limitations).
 
 ## The toolkit
 
@@ -13,7 +13,7 @@ This is a work in progress and a learning project. It is clean-room: public tool
 | **Hamiltonians** | Any Hamiltonian given as a Qiskit `SparsePauliOp` [1] becomes a function `connected(s)` that returns the configurations `H` connects to `s` and the matrix elements. Ready-made: transverse-field Ising chain [2], Heisenberg and J1-J2 chain, the travelling salesperson problem as a QUBO [3]. | `hamiltonian.py`, `qubo.py` | Qiskit's matrices (including a Y term); closed-form energies |
 | **Exact references** | Dense ED, sparse Lanczos ED [4] (Ising up to N of about 20; Heisenberg and J1-J2 in the Sz = 0 sector), the free-fermion energy [5, 2]; DMRG for larger rings [6, 7], optional. | `ed.py`, `jed.py`, `sparse_ed.py`, `scripts/dmrg_reference.py` | each other; the four-site ring and the Majumdar-Ghosh point [8] |
 | **Wavefunctions** | Restricted Boltzmann machine [9]; autoregressive transformer [10, 11, 12] with layer norm [13], GELU [14], residual connections [15], and learned absolute or relative positions [16, 17]. | `rbm.py`, `transformer.py` | normalisation, causality, samples against the exact distribution |
-| **Variational Monte Carlo** | Local energy, covariance gradient, exact enumeration (small N) and sampled estimates with honest error bars [18]. | `vmc.py`, `train.py`, `sampling.py` | autodiff of the exact energy; zero variance for the exact state |
+| **Variational Monte Carlo** | Local energy, covariance gradient, exact enumeration (small N) and sampled estimates with error bars from independent chains [18]. | `vmc.py`, `train.py`, `sampling.py` | autodiff of the exact energy; zero variance for the exact state |
 | **Samplers** | Metropolis with single flips or Sz-conserving swaps [19, 20]; exact autoregressive sampling. | `sampling.py`, `transformer.py` | exact distribution (total variation distance) |
 | **Optimisers** | Gradient descent, Adam [21], stochastic reconfiguration [22, 23] (natural gradient [24]). | `optim.py` | textbook Adam in NumPy; the SR linear system |
 | **Sign handling** | Marshall sign rotation for the antiferromagnetic Heisenberg chain [25, 26]. | `hamiltonian.py` | sign of the exact ground state; spectrum unchanged |

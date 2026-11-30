@@ -35,6 +35,7 @@ if cap:
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig("docs/figures/exp_capacity.png", dpi=120)
+    fig.savefig(("docs/figures/exp_capacity.png").replace(".png", ".pdf"))
     with open("results/exp_capacity_table.md", "w") as f:
         f.write("\n".join(lines) + "\n")
     print("saved docs/figures/exp_capacity.png and results/exp_capacity_table.md")
@@ -80,6 +81,7 @@ if ent:
         ax.legend(fontsize=7)
     fig.tight_layout()
     fig.savefig("docs/figures/exp_entanglement.png", dpi=120)
+    fig.savefig(("docs/figures/exp_entanglement.png").replace(".png", ".pdf"))
     with open("results/exp_entanglement_table.md", "w") as f:
         f.write("\n".join(lines) + "\n")
     print("saved docs/figures/exp_entanglement.png and results/exp_entanglement_table.md")

@@ -53,6 +53,7 @@ axes[0].legend(fontsize=8)
 fig.suptitle("Trained states against sparse ED (one point per seed, bars: Monte Carlo error of the measurement)")
 fig.tight_layout()
 fig.savefig("docs/figures/physics_errors.png", dpi=120)
+fig.savefig(("docs/figures/physics_errors.png").replace(".png", ".pdf"))
 
 # 2. correlations: C(r) against ED at three fields, and the critical point on log-log axes
 n_cmp = 16
@@ -88,6 +89,7 @@ axes[3].set(xlabel="distance r", ylabel="<Z_0 Z_r>", title="critical point h = 1
 axes[3].legend(fontsize=7)
 fig.tight_layout()
 fig.savefig("docs/figures/physics_correlations.png", dpi=120)
+fig.savefig(("docs/figures/physics_correlations.png").replace(".png", ".pdf"))
 
 # 3. raw table
 lines = ["| ansatz | N | h | E/N ED | E/N NQS (mean of seeds) | rel. diff | error bar (rel) | <X> ED | <X> NQS | mz2 ED | mz2 NQS | seeds |",

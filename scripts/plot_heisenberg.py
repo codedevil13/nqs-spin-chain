@@ -42,7 +42,8 @@ for d in data:
             xs.append(entry["j2"])
             ws.append(max(1.0 - mw, 1e-8))
     axes[0].plot([], [], markers.get(n, "o"), color=colours.get(n, "C4"), label=f"N = {n}")
-    axes[1].plot(xs, ws, markers.get(n, "o") + "-", color=colours.get(n, "C4"), label=f"N = {n}")
+    if xs:                                                          # N > 20 has no ED state, so no sign weight
+        axes[1].plot(xs, ws, markers.get(n, "o") + "-", color=colours.get(n, "C4"), label=f"N = {n}")
 
 axes[0].plot([], [], "x", color="k", markersize=11, label="collapsed run")
 axes[0].set_yscale("log")
@@ -53,10 +54,11 @@ axes[0].legend()
 axes[1].set_yscale("log")
 axes[1].set_xlabel("J2 / J1")
 axes[1].set_ylabel("1 - weight with the Marshall sign (exact state)")
-axes[1].set_title("How well the sign rule holds (see note on degeneracy)")
+axes[1].set_title("Marshall sign rule in the exact ground state")
 axes[1].legend()
 fig.tight_layout()
 fig.savefig("docs/figures/heisenberg_marshall.png", dpi=150)
+fig.savefig(("docs/figures/heisenberg_marshall.png").replace(".png", ".pdf"))
 
 with open("results/heisenberg_rbm_table.md", "w") as f:
     f.write("\n".join(lines) + "\n")

@@ -49,6 +49,7 @@ ax3.legend(fontsize=8)
 fig.suptitle(f"6 cities, seed {seed}: the best tour is found, then the distribution collapses")
 fig.tight_layout()
 fig.savefig("docs/figures/tsp_collapse.png", dpi=120)
+fig.savefig(("docs/figures/tsp_collapse.png").replace(".png", ".pdf"))
 print("saved docs/figures/tsp_collapse.png; best energy ever sampled - optimum =", best_e - optimum,
       "; valid fraction at the end:", hist["valid"][-1])
 keys = ["energy", "batch_min", "valid", "entropy", "temperature"]

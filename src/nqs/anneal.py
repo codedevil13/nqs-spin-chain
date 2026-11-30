@@ -10,7 +10,7 @@ onto low-energy configurations. With psi = sqrt(p), log p = 2 log psi and
 i.e. the usual covariance formula with E_loc replaced by E_loc + 2 T log psi, so every
 optimiser in nqs.optim works unchanged. Needs exact sampling and a normalised psi
 (the autoregressive transformer), because log p must be the true log-probability.
-Idea after Hibat-Allah et al., variational neural annealing (recalled, unverified).
+Idea after Hibat-Allah et al., variational neural annealing, Nat. Mach. Intell. 3, 952 (2021).
 """
 import jax
 import jax.numpy as jnp

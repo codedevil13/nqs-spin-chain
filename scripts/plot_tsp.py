@@ -39,4 +39,5 @@ else:
 fig.tight_layout()
 out = f"docs/figures/tsp_tour_{n_cities}cities.png"
 fig.savefig(out, dpi=120)
+fig.savefig((out).replace(".png", ".pdf"))
 print("saved", out)

@@ -18,7 +18,7 @@
   },
   "transformer + SR": {
    "steps": 150,
-   "final_rel_error": 1.0094669052124599e-05
+   "final_rel_error": 1.0001642737381496e-05
   }
  }
 }

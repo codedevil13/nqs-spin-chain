@@ -7,7 +7,7 @@ fixed at time 0, which removes the rotation symmetry and leaves m = (n_cities-1)
 
 written as E(x) = x^T Q x + offset with x in {0, 1}. A feasible x (a valid tour) has zero
 penalty, so E(x) is its length. Spins and bits are related by s = +1 <-> x = 0 (as elsewhere).
-Formulation after Lucas, "Ising formulations of many NP problems" (recalled, unverified).
+Formulation after Lucas, "Ising formulations of many NP problems", Front. Phys. 2, 5 (2014).
 """
 import itertools
 
